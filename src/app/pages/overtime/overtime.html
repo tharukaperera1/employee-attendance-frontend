@@ -1,0 +1,74 @@
+<div class="container mt-4">
+  <h2>Overtime Requests</h2>
+
+  <div class="card p-3 mb-4">
+    <h4>Request Overtime</h4>
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <label>Employee</label>
+        <select class="form-control" [(ngModel)]="selectedEmployeeId">
+          <option [value]="null" disabled selected>Select Employee</option>
+          <option *ngFor="let emp of employees" [value]="emp.id">
+            {{ emp.firstName }} {{ emp.lastName }} ({{ emp.employeeCode }})
+          </option>
+        </select>
+      </div>
+      <div class="col-md-6 mb-2">
+        <label>Date</label>
+        <input type="date" class="form-control" [(ngModel)]="overtimeRequest.requestDate">
+      </div>
+      <div class="col-md-6 mb-2">
+        <label>Hours</label>
+        <input type="number" class="form-control" placeholder="Hours" [(ngModel)]="overtimeRequest.hours">
+      </div>
+      <div class="col-md-12 mb-2">
+        <label>Reason</label>
+        <textarea class="form-control" placeholder="Reason" [(ngModel)]="overtimeRequest.reason"></textarea>
+      </div>
+    </div>
+    <button class="btn btn-primary mt-2" (click)="submitRequest()">
+      Submit Request
+    </button>
+  </div>
+
+  <h4>Overtime Logs</h4>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Date</th>
+        <th>Hours</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let record of overtimeList">
+        <td>{{ record.employee?.firstName }} {{ record.employee?.lastName }}</td>
+        <td>{{ record.requestDate }}</td>
+        <td>{{ record.hours }}</td>
+        <td>{{ record.reason }}</td>
+        <td>
+          <span class="badge" [ngClass]="{
+            'bg-warning': record.status === 'PENDING',
+            'bg-success': record.status === 'APPROVED',
+            'bg-danger': record.status === 'REJECTED'
+          }">
+            {{ record.status }}
+          </span>
+        </td>
+        <td>
+          <div *ngIf="record.status === 'PENDING'">
+            <button class="btn btn-success btn-sm me-1" (click)="approveRequest(record.id)">
+              Approve
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="rejectRequest(record.id)">
+              Reject
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

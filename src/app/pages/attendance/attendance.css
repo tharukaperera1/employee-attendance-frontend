@@ -1,0 +1,25 @@
+.attendance-form{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.attendance-form h2{
+    margin-bottom:15px;
+}
+.navbar{
+    background:#2563eb;
+    color:white;
+    padding:15px 30px;
+}
+
+.navbar h2{
+    display:inline-block;
+}
+
+.navbar button{
+    float:right;
+    background:white;
+    color:#2563eb;
+}

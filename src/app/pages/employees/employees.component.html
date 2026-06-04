@@ -1,0 +1,64 @@
+<div class="container mt-4">
+  <h2>Employees</h2>
+
+  <div class="card p-3 mb-4">
+    <h4>Add Employee</h4>
+    <div class="row">
+      <div class="col-md-6 mb-2">
+        <input class="form-control" placeholder="Employee Code (e.g. EMP001)" [(ngModel)]="employee.employeeCode">
+      </div>
+      <div class="col-md-6 mb-2">
+        <input class="form-control" placeholder="First Name" [(ngModel)]="employee.firstName">
+      </div>
+      <div class="col-md-6 mb-2">
+        <input class="form-control" placeholder="Last Name" [(ngModel)]="employee.lastName">
+      </div>
+      <div class="col-md-6 mb-2">
+        <input class="form-control" placeholder="Department" [(ngModel)]="employee.department">
+      </div>
+      <div class="col-md-6 mb-2">
+        <input class="form-control" placeholder="Designation" [(ngModel)]="employee.designation">
+      </div>
+      <div class="col-md-6 mb-2">
+        <input class="form-control" placeholder="Phone" [(ngModel)]="employee.phone">
+      </div>
+      <div class="col-md-12 mb-2">
+        <input class="form-control" placeholder="Address" [(ngModel)]="employee.address">
+      </div>
+    </div>
+    <button class="btn btn-success mt-2" (click)="saveEmployee()">
+      Save Employee
+    </button>
+  </div>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{emp.id}}</td>
+        <td>{{emp.employeeCode}}</td>
+        <td>{{emp.firstName}} {{emp.lastName}}</td>
+        <td>{{emp.department}}</td>
+        <td>{{emp.designation}}</td>
+        <td>{{emp.phone}}</td>
+        <td>{{emp.address}}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="deleteEmployee(emp.id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

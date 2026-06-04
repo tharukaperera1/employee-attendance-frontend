@@ -1,0 +1,59 @@
+<div class="container mt-4">
+  <h2>Attendance Tracking</h2>
+
+  <div class="card p-3 mb-4">
+    <h4>Check In Employee</h4>
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <select class="form-control" [(ngModel)]="selectedEmployeeId">
+          <option [value]="null" disabled selected>Select Employee</option>
+          <option *ngFor="let emp of employees" [value]="emp.id">
+            {{ emp.firstName }} {{ emp.lastName }} ({{ emp.employeeCode }})
+          </option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <button class="btn btn-success" (click)="checkIn()">
+          Check In
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <h4>Attendance Logs</h4>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Employee</th>
+        <th>Check In</th>
+        <th>Check Out</th>
+        <th>Status</th>
+        <th>Late (mins)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let record of attendanceList">
+        <td>{{ record.attendanceDate }}</td>
+        <td>{{ record.employee?.firstName }} {{ record.employee?.lastName }}</td>
+        <td>{{ record.checkIn | date: 'mediumTime' }}</td>
+        <td>{{ record.checkOut ? (record.checkOut | date: 'mediumTime') : '-' }}</td>
+        <td>
+          <span class="badge" [ngClass]="{
+            'bg-success': record.status === 'PRESENT',
+            'bg-warning': record.status === 'LATE'
+          }">
+            {{ record.status }}
+          </span>
+        </td>
+        <td>{{ record.lateMinutes || 0 }}</td>
+        <td>
+          <button *ngIf="!record.checkOut" class="btn btn-danger btn-sm" (click)="checkOut(record.id)">
+            Check Out
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
